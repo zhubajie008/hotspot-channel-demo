@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>热点频道 - 长视频</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f5f5; color: #1a1a1a;
+    max-width: 420px; margin: 0 auto; min-height: 100vh;
+  }
+  .nav-bar {
+    position: sticky; top: 0; z-index: 100; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    height: 44px; border-bottom: 1px solid #e8e8e8; gap: 24px;
+  }
+  .nav-tab { font-size: 16px; color: #999; cursor: pointer; padding: 10px 0; position: relative; }
+  .nav-tab.active { color: #1a1a1a; font-weight: 600; }
+  .nav-tab.active::after {
+    content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 3px; background: #07c160; border-radius: 2px;
+  }
+  .nav-icons { position: absolute; right: 16px; display: flex; gap: 18px; color: #333; font-size: 18px; }
+  .channel { background: #fff; margin-bottom: 8px; }
+  .channel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 12px 8px;
+  }
+  .channel-title { font-size: 15px; font-weight: 600; color: #1a1a1a; display: flex; align-items: center; gap: 6px; }
+  .channel-more { font-size: 12px; color: #999; cursor: pointer; }
+  .channel-more::after { content: " ›"; font-size: 14px; }
+  .tag-interest {
+    font-size: 10px; font-weight: 500; color: #07c160; background: #e8f7ee;
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px 14px; }
+  .video-card { display: block; }
+  .video-thumb {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 6px; overflow: hidden; background: #e8e8e8;
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.15s; }
+  .video-card:active .video-thumb img { transform: scale(0.97); }
+  .duration-tag {
+    position: absolute; bottom: 5px; right: 5px;
+    background: rgba(0,0,0,0.72); color: #fff;
+    font-size: 10px; padding: 1px 4px; border-radius: 2px; font-variant-numeric: tabular-nums;
+  }
+  .views-tag {
+    position: absolute; bottom: 5px; left: 5px;
+    background: rgba(0,0,0,0.5); color: #fff;
+    font-size: 9px; padding: 1px 4px; border-radius: 2px;
+    display: flex; align-items: center; gap: 2px;
+  }
+  .views-tag svg { width: 9px; height: 9px; fill: #fff; }
+  .video-info { padding: 5px 1px 0; }
+  .video-title {
+    font-size: 12px; line-height: 1.35; color: #1a1a1a;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; text-overflow: ellipsis; word-break: break-all; min-height: 2.7em;
+  }
+  .video-author { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 10px; color: #b0b0b0; }
+  .author-dot { width: 14px; height: 14px; border-radius: 50%; background: #e0e0e0; flex-shrink: 0; }
+  .author-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .safe-bottom { height: 40px; }
+</style>
+</head>
+<body>
+<div class="nav-bar">
+  <div class="nav-tab">朋友 ♡</div>
+  <div class="nav-tab active">长视频</div>
+  <div class="nav-icons"><span>🔍</span><span>👤</span></div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">美伊冲突/中东战争</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1wZXKBpEv9/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/91ecef534df9ca260ff9bd19c3cd751077336982.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>497万</div>
+        <div class="duration-tag">29:19</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">海湾陷落，全球断裂，美以伊战争后的世界会如何？</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">小王Albert</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1qmDLBPEob/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/624be88ec4c6fab78cdef369ba1d5df613a70c9c.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>219.4万</div>
+        <div class="duration-tag">12:29</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">快问快答：美伊停火，战争结束？</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">小王Albert</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1XvDNBhEQN/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/7444460c65ea0b91acaf2df6f52d86cc5e5e104f.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>136.4万</div>
+        <div class="duration-tag">13:58</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">美伊战争能带给我们什么启示？【军事榨菜49】</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">花岗岩工作室</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV12SDDBUEQ8/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/f4a2492b4a2f7c40c9107a8f1d7ad3914a4b8536.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>65.2万</div>
+        <div class="duration-tag">14:00</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">伊美谈判：美国想在谈判桌拿到战场输掉的东西</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">波士顿圆脸</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">AI大爆发（DeepSeek/GTC）</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1bFXKBwECC/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/bd63a5a00c52205de9c014570929c28a32fbadb4.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>299.5万</div>
+        <div class="duration-tag">10:34</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">耗时180天制作！这才是你该知道的AI常识！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">帧数燃烧</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV16fFXeVEyN/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/af03d8f2099def7255f2c2ebf8cda9a5139b63eb.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>227.4万</div>
+        <div class="duration-tag">27:01</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">撼动美国AI霸权？聊聊DeepSeek搅起的惊天骇浪</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">麻薯波比呀</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1kVFTe7EGv/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/ffd60a2699a6a321541c64f24e532ccfd86e8d94.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>196.3万</div>
+        <div class="duration-tag">15:54</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Deepseek大成功，美民众：庆幸科技掌握在中国手中</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">波士顿圆脸</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1Z2QVYzEvm/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/f8653a5c730781f9f96edfd916adbe7242ea5911.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>179万</div>
+        <div class="duration-tag">12:07</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">【深度】AI终极形态曝光！它如何进化成你的"第二大脑"？</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">爱思考的老梨</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">中美关税战/对等关税一周年</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1viZ9YcEMb/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/2b624a05e015b2999bdb2f4bd7f29e06dbd401d1.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>124.6万</div>
+        <div class="duration-tag">16:05</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">深度解析，特朗普对全球宣战的底层逻辑</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">江平舟</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1Cgd5YZEjb/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/50fdb40731efb03699af588ec0a9ea1f2aa64a1a.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>75.6万</div>
+        <div class="duration-tag">11:27</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">特朗普暂停全球关税90天，但中国除外，独家揭秘</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">江平舟</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1k5dAYxEQ8/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/24a0239461ffad0f59ef512a21204e5e92f37c42.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>15.2万</div>
+        <div class="duration-tag">20:56</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">韩国节目分析中美关税战，称中国手中握有很多底牌</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">花颜白茶</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1V2ZvYrEfA/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/cfeecfb8680f54ec88ec087ce73713269147d224.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>14.7万</div>
+        <div class="duration-tag">15:44</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">4月2日关税核弹将会引爆全球，深度解析中国的挑战与机遇</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">内部看美国</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">周杰伦新专辑《太阳之子》</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV14vQ2BqEAS/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/ebc42b1dda6fb102011f695f892f8e37c2c81ea1.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>302.1万</div>
+        <div class="duration-tag">39:47</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">【RAY评】从夯到拉锐评周杰伦新专《太阳之子》！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">阿张RayZhang</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1hqX4B4EHG/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/c3cfea466570f106ff3369436dc22878c56986b5.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>129.4万</div>
+        <div class="duration-tag">31:51</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">从夯到拉！锐评周杰伦《太阳之子》新专辑所有歌曲！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">Jason-老湿</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1Y59sBtEQS/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/5aa8071bbb3153fdd50a527b508c0fedeeb086ed.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>22.4万</div>
+        <div class="duration-tag">10:17</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">丁太升：周杰伦，是太阳之子还是平庸之子？</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">丁太昇</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1PNQrBQErg/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/2958e5ae61ad78269ab1e6509ed85598908001a5.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>16.2万</div>
+        <div class="duration-tag">15:17</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">【全站最硬核】一分钟告诉你太阳之子到底表达了什么</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">天师道的白山正</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">热播剧深度解读</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1r1ATz1Enc/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/ab9f1440fb7bfbf79f8963f46f4c89b09841292e.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>475.9万</div>
+        <div class="duration-tag">20:58</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">皇帝饿死十万大军？《逐玉》观后感</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">蜡笔小坨恰恰恰</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV11S9WByEJ6/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/a322cae0983dcef993d792656b55f66044608ebc.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>121.7万</div>
+        <div class="duration-tag">11:33</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">水淹百姓、战场逐爱，《逐玉》的将军到底保卫了谁？</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">话很多的小姐姐们</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1Fu97BUEka/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/fc30af0952c1e6ebb3a0b0fa7640902157bd1edb.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>20.1万</div>
+        <div class="duration-tag">53:01</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">一口气看完《逐玉》槽点！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">此间无双i</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1XeDNBwE2t/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/4b9e85273418084153346526597e1a4fd8290fd4.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>13.9万</div>
+        <div class="duration-tag">14:29</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">《逐玉》被官方点名批评，影视剧歪曲历史已然成风</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">杰哥观察者模式启动中</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">张雪峰去世</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1k8Q6B1EgW/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/500943a3be4db47d8e83381a2cfcafad8a83dc87.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>40.9万</div>
+        <div class="duration-tag">18:49</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">一语成谶！重温张雪峰封神演讲</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">OwO不吃香菜</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1D5Q6BdE32/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/b23bc50a98409be4ef69dff027babdce6d27f3ba.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>8万</div>
+        <div class="duration-tag">28:54</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">志新观天下：张雪峰去世</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">志新剪辑</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1w5XLBCEPJ/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/d17c4de61aa6c3bc0a24208fc1f0bfb7695b0292.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>6.5万</div>
+        <div class="duration-tag">23:21</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">张雪峰去世，一个时代落幕</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">公考面试老梅</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV11VQmB6EaK/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/e950b11ddbf5761482eb01e9380f2bcee66d2e57.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>4.4万</div>
+        <div class="duration-tag">16:58</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">张雪峰当年的爆火视频，永远缅怀</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">人物Talk</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">俄乌冲突+停火动态</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1pZDUBvE4t/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/3850c2348d9842abfb1cf35e355455bc6f4c632c.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>48.7万</div>
+        <div class="duration-tag">55:18</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">【2026年4月12日国际局势最新进展】美以狮吼：停火假装维持</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">-胡原大帅-</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1fvXLYUEiZ/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/7d15243d604f9803a421f9e01509267ee47b07df.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>41.8万</div>
+        <div class="duration-tag">16:23</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">乌军已乱、俄军连胜、美国偏袒：俄乌停火到底对谁有利？</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">江湖弃子</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1fQRiYLENC/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/2cac74d9f377e89e160a641587438f0cb77ffbe1.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>40.1万</div>
+        <div class="duration-tag">30:07</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">【2026年4月6日韩国、俄乌、中东局势最新进展】</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">-胡原大帅-</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1gVQCYyEUq/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/1ddfaf12eaae208ecfbe417db05ec04a64c5f892.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>30万</div>
+        <div class="duration-tag">14:36</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">俄罗斯拒绝30天停火 库尔斯克最后的四个村庄</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">子牧野</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">315食品安全曝光</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1P3wuz9Eop/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/a146c8046d5e641b379cbc9c7a46ef7551737f82.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>140.6万</div>
+        <div class="duration-tag">13:22</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">央视3·15晚会曝光黑心"漂白鸡爪"</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">央视新闻</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1mSw3zvEBJ/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/9596eb0fa55d84fea4dda96649a60bd7d11fccf1.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>22.7万</div>
+        <div class="duration-tag">29:16</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">2026年315快速概览</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">雅斋夜话</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1fhwVzxEQf/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/03477a23c89765669b085f3d623d10f613f30811.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>9.8万</div>
+        <div class="duration-tag">19:38</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">一次讲清315七大行业乱象</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">达芬奇矩阵</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1p2wUzAEkd/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/fe2e5c4a8ce1b6ed993ac7de2c4fffe43d80107e.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>1439</div>
+        <div class="duration-tag">19:19</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">《焦点访谈》食品安全 底线不能破</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">今天刷题了麽</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">梅姨案告破</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1rkXrBJESU/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/b23b7d688b71c1da473637ad223a310c5d0e8aab.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>630.3万</div>
+        <div class="duration-tag">11:20</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">孩子被拐有多惨？"梅姨"都罪大恶极</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">捕月说</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1bnXUBmEtv/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/02167692a15762570dd1acc0c0e8492bd45eca1d.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>121.7万</div>
+        <div class="duration-tag">13:39</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">全案还原追凶纪录！人贩子「梅姨」终于落网</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">NOAH诺亞</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1KhQdBcEDw/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/60d6c4c708fe9729b1137997db1a2b4746d250a5.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>70.1万</div>
+        <div class="duration-tag">21:43</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">【法治在线】警方披露"梅姨案"侦办细节</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">央视新闻</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV15VQdBkEkt/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/5e5c915d8c2e962034a7b7c984da663a84252ca7.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>11.9万</div>
+        <div class="duration-tag">22:24</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">法治在线丨"梅姨案"追踪</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">央视网</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">油价飙涨专题</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1hvAfz5EvX/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/74e3513d233e5bc4bb265a05e5ebf1b353ce3a91.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>93.1万</div>
+        <div class="duration-tag">54:19</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">环球大战线26.3.3：6000枚水雷封锁荷姆兹+油价飙涨70%</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">观历史观两岸</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1wG9HBAEPh/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/4ff8f5a713794c0f882997565beb0f9c7f52f9a2.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>6.0万</div>
+        <div class="duration-tag">33:05</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">经纬点评26.4.2：美国油价飙涨+伊朗战争</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">观历史观两岸</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1jPSDB4EjT/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/aaf009650fb9a8e9ce7263385052a282907a9804.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>2.7万</div>
+        <div class="duration-tag">58:47</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">洪灏一小时深度访谈：伊朗局势如何影响油价</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">半度16</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1VXPRzgELP/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/cd384f51376c8eec7f5bf3b692d02791ea969714.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>2.5万</div>
+        <div class="duration-tag">35:45</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">油价飙涨+石油美元霸权终极考验</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">胡赛拖鞋党</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">两会/十五五规划</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1crXzBVEw9/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/a22edef00466f4eaa6bae0366b4948c9ecf41cb2.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>168.5万</div>
+        <div class="duration-tag">12:11</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">十五五开局，两会给中国经济划了哪些重点？</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">小Lin说</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1XycDzEEiJ/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/a4cb552658220afafed4a6a2965c77a0d1036bf5.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>149.8万</div>
+        <div class="duration-tag">28:27</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">"两会"只是冰山一角，破译中国全年重大会议权力齿轮</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">大象放映室</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1d5wczUEdu/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/0c6d5ff4dae56edac440ec4992b765f35c002be5.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>6万</div>
+        <div class="duration-tag">20:36</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">看懂两会政府工作报告里的机会</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">马力在知群</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV13GNPzbEuB/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/cdf9feab2114459cfcdfced64dc42c3b5ce0714a.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>5.1万</div>
+        <div class="duration-tag">15:55</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">2026全国两会100个重要提案全解读</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">知识学园</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">小米SU7新品发布</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1NrAFzKEmu/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/a1dabd839a12b3ad280cfbed27e099e6ae81a54f.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>90万</div>
+        <div class="duration-tag">12:48</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">全新一代小米su7上市怎么看</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">超哥超车</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV12bwkznEST/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/dc8120124bda8e42b6cbc76542727fd847be5e80.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>68.5万</div>
+        <div class="duration-tag">11:56</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">新一代小米SU7详细体验</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">科技美学</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1wJA7z5E8L/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/1e900b9f59d5d68b8bd57b30d72bd8b6c0c3c445.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>55.5万</div>
+        <div class="duration-tag">24:29</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">全网超详细！体验新小米SU7</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">韩路有点意思</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1EW9cBNERE/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/e7c1e703fc5a37c2d6f772266f01c88b720c6164.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>50.5万</div>
+        <div class="duration-tag">18:18</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">新小米SU7，买这个版本就对了</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">大家车-YYP</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">日本军国主义化+中日关系</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1EUDQBuErw/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/dbcb8def08dc2a406a6349b4e4bc9d18acc3bf0d.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>4403</div>
+        <div class="duration-tag">15:26</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">"高市早苗或被发国际逮捕令"突然在日本炸锅！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">财经大亨</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1Riw3z5ERj/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/94e5885d5ca771048598247a0345d406964394d9.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>53.2万</div>
+        <div class="duration-tag">16:16</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">【世界周刊】警惕"新型军国主义"</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">央视新闻</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1rP6dBbEoB/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/566f75a25ad5dcbb9478e55bf70803a51fc6f28b.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>51万</div>
+        <div class="duration-tag">36:02</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">深度拆解：中国制裁日本的时机、力度与终极目标</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">杰哥观察者模式启动中</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1RZwYzzEP9/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/9aa4429d7e9bb91432ea1575e9066eca9f080d4a.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>1.5万</div>
+        <div class="duration-tag">22:02</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">日本新型军国主义已是现实威胁</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">达芬奇矩阵</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title">乘风2026/浪姐综艺</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1xSDDBUEXb/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/dbbdaefbd67c887c16235562a73c5a5ef41b955c.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>57.3万</div>
+        <div class="duration-tag">29:38</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">【乐评】浪姐2026一公锐评！声乐老师专业解析！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">潘潘唱歌很上头</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1og9VBhE3Q/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/3e78e65f831c2b0b5a0814c6343cb6d35e944e44.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>39.9万</div>
+        <div class="duration-tag">25:02</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">萧蔷为何复出《乘风2026》？深扒"台湾第一美女"命运底牌！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">炳言指玄</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1KaXTBFEwz/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/900c21ee34e6bf2615c9534890ce33b4cf2a23ef.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>1.7万</div>
+        <div class="duration-tag">17:43</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">王濛强降《乘风2026》：从冬奥传奇到全能顶流</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">炳言指玄</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1h5D1BMEgM/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/af8e33240578b515dba303b7f2568bb57aaa8b53.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>9650</div>
+        <div class="duration-tag">20:07</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">泪洒《乘风2026》初舞台，阚清子"产子风波"的残酷真相！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">炳言指玄</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title"><span class="tag-interest">兴趣</span>固态电池/新能源车技术</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1TvfbYUEwH/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/2b3c803fc2de45d2e3d1090013c2b76ac87a49dc.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>210万</div>
+        <div class="duration-tag">26:45</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">爆肝万字文案，25分钟硬核解析固态电池</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">投研部杨摸鱼</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1g4y5BTExZ/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/8af960385cc986dd21f74f671118f388b096a679.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>48.1万</div>
+        <div class="duration-tag">18:02</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">深度解析人类的电池技术为什么会被锁死</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">智人崛起AIGC</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1pWsGzQE2D/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/0dcf43974f471de037f721808024130ec46967bc.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>5.2万</div>
+        <div class="duration-tag">11:56</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">固态电池之争：欧美日韩能实现对中国的弯道超车吗？</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">Evan老曹</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1Y56KBBEsd/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/5209a48af902a92b031f87d721c706593776f87b.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>4.6万</div>
+        <div class="duration-tag">17:20</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">固态电池终于要落地了？吉利400Wh/kg整车验证深度解析</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">未来科技分析所</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title"><span class="tag-interest">兴趣</span>低空经济/飞行汽车</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV1nqX6YsEq8/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i2.hdslb.com/bfs/archive/32314f97abfc30a3868444cda31ffe4cf0f8cd34.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>43.8万</div>
+        <div class="duration-tag">22:10</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">万亿蛋糕怎么切？20分钟拆解低空产业链！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">投研部杨摸鱼</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1UVAoe3Efj/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/d797e816010fb1e89e60992c4f907cc0f30fa13b.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>42.9万</div>
+        <div class="duration-tag">22:17</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">低空经济是万亿风口还是大饼？</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">投研部杨摸鱼</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1oPQpYFEqs/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/6131dc4b36fdbec41cb2c153bd71b6de6632ba60.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>24万</div>
+        <div class="duration-tag">24:02</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">一口气看懂飞行汽车产业链！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">投研部杨摸鱼</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1HS411N7Ek/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/bd3e72b3fb1d0f9a8db3e469eec0a129c8a960b3.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>1万</div>
+        <div class="duration-tag">17:22</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">无人机产业深度研究：现状及发展趋势</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">泓域MacroAreas</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title"><span class="tag-interest">兴趣</span>体育赛事深度解读</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV16yDbBkEX8/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/42d5c4a8dbe24af73fb1e6eff85a5faec02d7346.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>21.4万</div>
+        <div class="duration-tag">17:56</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">恭喜王楚钦孙颖莎世界杯夺冠！</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">洋葱泡菌子</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1URwLzmECz/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/d0d7a2a72ca92e704bc50dad78bb0e97937d01aa.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>11.7万</div>
+        <div class="duration-tag">18:53</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">2026重庆冠军赛：国乒两亚军</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">芬奇乒乓</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1nVDcBcEPC/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/c455433b01037fc43a96f296e8387641ea18e6a8.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>9379</div>
+        <div class="duration-tag">15:22</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">盘点2026年乒乓球世界杯十大令人难忘的环节</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">乒乓小侠</span></div>
+      </div>
+    </a>
+    <a class="video-card" href="https://www.bilibili.com/video/BV1HzcPzKESB/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i1.hdslb.com/bfs/archive/eec0a27463e5d9101fbc5d178f8dd1667ae7ed2f.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>5.4万</div>
+        <div class="duration-tag">23:14</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">2026乒乓球亚洲杯：国乒包揽双冠</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">芬奇乒乓</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="channel">
+  <div class="channel-header">
+    <div class="channel-title"><span class="tag-interest">兴趣</span>载人绕月/航天科技</div>
+    <div class="channel-more">更多</div>
+  </div>
+  <div class="video-grid">
+    <a class="video-card" href="https://www.bilibili.com/video/BV15kQKBzEdv/" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="http://i0.hdslb.com/bfs/archive/039dc859ff06bbd6f051082dec3c76078e93fd87.jpg" alt="" referrerpolicy="no-referrer" loading="lazy">
+        <div class="views-tag"><svg viewBox="0 0 16 16"><path d="M8 3C4.5 3 1.7 5.3 1 8c.7 2.7 3.5 5 7 5s6.3-2.3 7-5c-.7-2.7-3.5-5-7-5zm0 8.3c-1.8 0-3.3-1.5-3.3-3.3S6.2 4.7 8 4.7s3.3 1.5 3.3 3.3S9.8 11.3 8 11.3zM8 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>19.8万</div>
+        <div class="duration-tag">38:38</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">美国载人绕月安全返回，圆满成功！深度解析阿尔忒弥斯2号</div>
+        <div class="video-author"><div class="author-dot"></div><span class="author-name">航天工程实验小组</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="safe-bottom"></div>
+</body>
+</html>
